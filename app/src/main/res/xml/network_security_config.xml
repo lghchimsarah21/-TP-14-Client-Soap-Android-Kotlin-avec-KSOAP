@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Configuration pour permettre le trafic HTTP vers localhost/10.0.2.2 -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 10.0.2.2 est l'adresse localhost pour l'émulateur Android -->
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <!-- Si vous utilisez un appareil physique, ajoutez l'IP de votre machine -->
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+
+    <!--
+    Alternative : Autoriser tout le trafic HTTP (NON RECOMMANDÉ en production)
+    Décommentez uniquement pour le développement si nécessaire
+    -->
+    <!--
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    -->
+</network-security-config>
